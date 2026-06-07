@@ -1,0 +1,223 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    ...
+    <head>
+        <meta charset="UTF-8">
+        <title>Kemisse Blood Bank Service (BBIS)</title>
+        <style>
+            body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; background: #f8fafc; color: #1e293b; }
+            .nav { background: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+            .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+            .card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 25px; }
+            .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
+            .stat-box { background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center; }
+            .stat-box h4 { margin: 0 0 10px 0; color: #64748b; font-size: 13px; font-weight: 600; }
+            .stat-box h2 { margin: 0; font-size: 28px; color: #0f172a; }
+            .tag { font-weight: bold; border-radius: 4px; color: #1d4ed8; }
+            .bg-blue { background: #eff6ff; padding: 6px 12px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+            th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+            th { background: #f1f5f9; color: #475569; font-weight: 600; }
+            input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 4px; box-sizing: border-box; font-size: 14px; }
+            input:focus, select:focus { outline: none; border-color: #3b82f6; }
+        </style>
+    </head>
+    <body>
+        <div class="nav">
+            <h2 style="color:#b91c1c; font-size:26px; margin:0; letter-spacing:-0.5px;">🏥 Kemisse Blood Bank Service (BBIS)</h2>
+            <div>
+<span class="tag bg-blue" style="font-size:14px; padding:8px 16px;">[Operator: {user.username.toUpperCase()} [${user.role}]</span>
+                <a href="/auth/logout" style="color:#dc2626; margin-left:15px; font-weight:bold; text-decoration:none;">[Sign Out]</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <div id="actionStatus" style="padding: 12px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; display: none;"></div>
+
+            <!-- 📊 DYNAMIC TTIs PREVALENCE & DEFERRED DONOR ANALYTICS -->
+            <div class="card" style="border-top: 4px solid #dc2626;">
+                <h3 style="color:#b91c1c; margin-top:0;">📊 Dynamic TTIs Prevalence &amp; Deferred Donor Analytics</h3>
+                <p style="color:#64748b; font-size:14px;">Real-time assessment tracking metrics configured directly from validated laboratory biological assays.</p>
+                <div class="grid">
+                    <div class="stat-box" style="border-top: 4px solid #64748b;"><h4>All Validated Donors</h4><h2 id="totalDonors">0</h2></div>
+                    <div class="stat-box" style="border-top: 4px solid #ef4444;"><h4>Deferred Donors (TTIs Positive)</h4><h2 style="color:#ef4444" id="deferredDonors">0</h2></div>
+                    <div class="stat-box"><h4>HIV Prevalence</h4><h2 style="color:#dc2626" id="hivPrevalence">0%</h2></div>
+                    <div class="stat-box"><h4>Hepatitis B</h4><h2 style="color:#dc2626" id="hbvPrevalence">0%</h2></div>
+                    <div class="stat-box"><h4>Hepatitis C</h4><h2 style="color:#dc2626" id="hcvPrevalence">0%</h2></div>
+                    <div class="stat-box"><h4>Syphilis</h4><h2 style="color:#dc2626" id="syphilisPrevalence">0%</h2></div>
+                </div>
+            </div>
+
+            <!-- 📱 RETROSPECTIVE 90-DAY SECOND-ROUND DONOR RECALL SYSTEM -->
+            <div class="card" style="border-top: 4px solid #2563eb;">
+                <h3 style="color:#1d4ed8; margin-top:0;">📱 Retrospective 90-Day Second-Round Donor Recall System</h3>
+                <table>
+                    <thead><tr><th>DIN</th><th>Full Name</th><th>Phone Target</th><th>Blood Type</th><th>Next Eligible Date</th><th>SMS Action Dispatcher</th></tr></thead>
+                    <tbody id="recallTableBody"><tr><td colspan="6" style="color:#94a3b8;">No registered profiles meet the 90-day retention parameters.</td></tr></tbody>
+                </table>
+            </div>
+
+            <!-- 🛡️ ACCESS MANAGEMENT CONTROLS (ONLY FOR ADMIN) -->
+            <div class="card" style="border-top: 4px solid #0f172a;">
+                <h3>🛡️ Access Management Controls - Provision System Personnel</h3>
+                <form action="/api/admin/create-user" method="POST" style="background:#f8fafc; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #e2e8f0;">
+                    <input type="text" name="username" placeholder="Operator Username" required autocomplete="off">
+                    <input type="password" name="password" placeholder="Passphrase" required>
+                    <select name="role" required>
+                        <option value="DATA_ADMIN">Data Administrator (Demographics Entry)</option>
+                        <option value="LAB_TECH">Lab Technician (Blinded Assay Execution)</option>
+                        <option value="ADMIN">Master System Admin Hierarchy Control</option>
+                    </select>
+                    <button type="submit" style="background:#0f172a; color:white; border:none; padding:12px; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px; width:100%;">Deploy Operator Profile</button>
+                </form>
+            </div>
+
+            <!-- 🔍 CENTRAL SYSTEM DATABASE AUDIT LEDGER -->
+            <div class="card" style="border: 1px dashed #cbd5e1;">
+                <h3 style="margin-top:0; color:#475569;">🔍 Central System Database Audit Ledger (Global Admin View)</h3>
+                <table>
+                    <thead><tr><th>DIN</th><th>Donor Full Identity Sequence</th><th>Donation Entry Date</th><th>Validated Blood Group</th><th>Infectious Assays Evaluation Status</th></tr></thead>
+                    <tbody id="auditTableBody"><tr><td colspan="5" style="color:#94a3b8;">Main system tracking register data ledger empty.</td></tr></tbody>
+                </table>
+            </div>
+            
+            <!-- 📝 DATA ADMINISTRATOR PORTAL -->
+            <div class="card" style="border-left: 5px solid #059669;">
+                <h3 style="color:#047857; margin-top:0;">📝 Data Administrator Portal - Log Donor Demographics</h3>
+                <form id="donorForm" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                    <div><label>Donor Identification Number (DIN)</label><input type="text" id="din" placeholder="Unique DIN Identifier" required></div>
+                    <div><label>Full Name</label><input type="text" id="fullName" placeholder="Full Name" required></div>
+                    <div><label>Current Age</label><input type="number" id="age" placeholder="Years" required></div>
+                    <div><label>Donation Date</label><input type="date" id="donationDate" required></div>
+                    <div><label>Data Enrollment Date</label><input type="date" id="enrollmentDate" required></div>
+                    <div><label>Active Telephone Number</label><input type="text" id="phone" placeholder="Phone Link Sequence" required></div>
+                    <div><label>Collection Site (Location)</label><input type="text" id="site" placeholder="Collection Site Name" required></div>
+                    <div>
+                        <label>Donation Mode Protocol</label>
+                        <select id="donationType">
+                            <option value="CENTER">Static Center Complex</option>
+                            <option value="MOBILE">Mobile Camp caravan Unit</option>
+                        </select>
+                    </div>
+                    <div style="grid-column: span 2; text-align:right; margin-top:10px;">
+                        <button type="button" onclick="commitDonorData()" style="background: #059669; color: white; border: none; font-weight: bold; cursor: pointer; padding: 12px 24px; border-radius: 6px; font-size: 14px;">Lock Profile in Database</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 🔬 LABORATORY DIAGNOSTICS ASSAYS DESK (ሙሉ የተሟላው የመጨረሻ ክፍል) -->
+            <div class="card" style="border-left: 5px solid #dc2626;">
+                <h3 style="color:#b91c1c; margin-top:0;">🔬 Laboratory Diagnostics Assays Desk (PII Cryptographic Guard Active)</h3>
+                <div style="background:#fff5f5; border:1px solid #fee2e2; padding:15px; border-radius:8px; margin-bottom:15px;">
+                    <h4 style="margin-top:0; color:#991b1b;">Update Asset Biological Markers Vector Settings</h4>
+                    <form id="labForm" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <div style="grid-column: span 2;"><label>Input Match DIN String</label><input type="text" id="labDin" placeholder="Input Match DIN String" required></div>
+                        <div>
+                            <label>Validated Blood Group</label>
+                            <select id="labBg">
+                                <option value="A+">A Rh Positive (A+)</option><option value="A-">A Rh Negative (A-)</option>
+                                <option value="B+">B Rh Positive (B+)</option>
+                                <option value="B-">B Rh Negative (B-)</option>
+                                <option value="O+">O Rh Positive (O+)</option>
+                                <option value="O-">O Rh Negative (O-)</option>
+                                <option value="AB+">AB Rh Positive (AB+)</option>
+                                <option value="AB-">AB Rh Negative (AB-)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>HIV Serology Screen</label>
+                            <select id="hiv">
+                                <option value="NON-REACTIVE">NON-REACTIVE</option>
+                                <option value="REACTIVE">REACTIVE</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Hepatitis B Surface Antigen</label>
+                            <select id="hepB">
+                                <option value="NON-REACTIVE">NON-REACTIVE</option>
+                                <option value="REACTIVE">REACTIVE</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Hepatitis C Virus Screen</label>
+                            <select id="hepC">
+                                <option value="NON-REACTIVE">NON-REACTIVE</option>
+                                <option value="REACTIVE">REACTIVE</option>
+                            </select>
+                        </div>
+                        <div style="grid-column: span 2;">
+                            <label>Syphilis RPR Serology</label>
+                            <select id="syphilis">
+                                <option value="NON-REACTIVE">NON-REACTIVE</option>
+                                <option value="REACTIVE">REACTIVE</option>
+                            </select>
+                        </div>
+                        <div style="grid-column: span 2; text-align:right; margin-top:10px;">
+                            <button type="button" onclick="commitLabResults()" style="background: #dc2626; color: white; border: none; font-weight: bold; cursor: pointer; padding: 12px 24px; border-radius: 6px; font-size: 14px;">Publish Biological Assays Vector</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // የለጋሽ መረጃ መላኪያ የፊት መስመር AJAX ተግባር
+            async function commitDonorData() {
+                const statusDiv = document.getElementById('actionStatus');
+                const data = {
+                    din: document.getElementById('din').value.trim(),
+                    fullName: document.getElementById('fullName').value.trim(),
+                    age: document.getElementById('age').value,
+                    donationDate: document.getElementById('donationDate').value,
+                    donationEntryDate: document.getElementById('enrollmentDate').value,
+                    phone: document.getElementById('phone').value.trim(),
+                    site: document.getElementById('site').value.trim(),
+                    donationType: document.getElementById('donationType').value
+                };
+                try {
+                    const res = await fetch('/api/data-admin/donor', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const r = await res.json();
+                    statusDiv.style.display = 'block';
+                    if(res.ok) {
+                        statusDiv.style.background = "#c6f6d5"; statusDiv.style.color = "#22543d";
+                        statusDiv.innerText = r.message + " (Profile Locked in Database!)";
+                        document.getElementById('donorForm').reset();
+                    } else { statusDiv.style.background = "#fed7d7"; statusDiv.style.color = "#9b2c2c"; statusDiv.innerText = r.error; }
+                } catch(e) { statusDiv.style.display = 'block'; statusDiv.style.background = "#fed7d7"; statusDiv.style.color = "#9b2c2c"; statusDiv.innerText = "Database Synchronization Failure"; }
+            }
+
+            // የላብራቶሪ ውጤት መላኪያ የፊት መስመር AJAX ተግባር
+            async function commitLabResults() {
+                const statusDiv = document.getElementById('actionStatus');
+                const din = document.getElementById('labDin').value.trim();
+                const data = {
+                    bloodGroup: document.getElementById('labBg').value,
+                    hiv: document.getElementById('hiv').value,
+                    hepB: document.getElementById('hepB').value,
+                    hepC: document.getElementById('hepC').value,
+                    syphilis: document.getElementById('syphilis').value
+                };
+                if(!din) { alert("Please provide a valid DIN String!"); return; }
+                try {
+                    const res = await fetch('/api/lab/record/' + din, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const r = await res.json();
+                    statusDiv.style.display = 'block';
+                    if(res.ok) {
+                        statusDiv.style.background = "#c6f6d5"; statusDiv.style.color = "#22543d";
+                        statusDiv.innerText = "Assays synchronized perfectly. SheetDB updated.";
+                        document.getElementById('labForm').reset();
+                    } else { statusDiv.style.background = "#fed7d7"; statusDiv.style.color = "#9b2c2c"; statusDiv.innerText = r.error; }
+                } catch(e) { statusDiv.style.display = 'block'; statusDiv.style.background = "#fed7d7"; statusDiv.style.color = "#9b2c2c"; statusDiv.innerText = "Server communication failure"; }
+            }
+        </script>
+    </body>
+    </html>    

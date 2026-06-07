@@ -1,0 +1,12 @@
+[
+  {
+    "username": "admin",
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "ADMIN"
+  },
+  {
+    "username": "admin 1",
+    "password": "f45c251e72cd4f1090ad4be1863aa0481fde71976fe7c590f6133482d0ba6d05",
+    "role": "ADMIN"
+  }
+]
